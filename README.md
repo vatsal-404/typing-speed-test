@@ -10,6 +10,8 @@ Thanks for checking out this front-end coding challenge.
 
 **To do this challenge, you need a good understanding of HTML, CSS and JavaScript.**
 
+LIVE URL: (https://typing-speed-test1-one.vercel.app/)
+
 ## The challenge
 
 Your challenge is to build out this typing speed test app and get it looking as close to the design as possible.
