@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <title>Frontend Mentor | Typing Speed Test</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <div class="logo-section">
+          <img
+            src="./assets/images/logo-small.svg"
+            alt="Typing Speed Test"
+            class="logo-icon"
+          />
+          <div class="logo-text">
+            <h1 class="logo-title">Typing Speed Test</h1>
+            <p class="logo-subtitle">Train as fast as you can in 60 seconds</p>
+          </div>
+        </div>
+        <div class="personal-best">
+          <img
+            src="./assets/images/icon-personal-best.svg"
+            alt=""
+            class="pb-icon"
+          />
+          <span class="pb-label">Personal best:</span>
+          <span class="pb-value" id="personalBest">--</span>
+          <span class="pb-unit">WPM</span>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main">
+        <!-- Stats and Controls Row -->
+        <div class="stats-controls-row">
+          <!-- Stats Bar -->
+          <div class="stats-bar">
+            <div class="stat">
+              <span class="stat-label">WPM:</span>
+              <span class="stat-value" id="wpm">40</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <span class="stat-label">Accuracy:</span>
+              <span class="stat-value" id="accuracy">94%</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <span class="stat-label">Time:</span>
+              <span class="stat-value" id="time">0:46</span>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="controls">
+            <div class="control-group">
+              <label class="control-label">Difficulty:</label>
+              <div class="button-group">
+                <button class="btn-control active" data-difficulty="easy">
+                  Easy
+                </button>
+                <button class="btn-control" data-difficulty="medium">
+                  Medium
+                </button>
+                <button class="btn-control" data-difficulty="hard">Hard</button>
+              </div>
+            </div>
+
+            <div class="stat-divider"></div>
+
+            <div class="control-group">
+              <label class="control-label">Mode:</label>
+              <div class="button-group">
+                <button class="btn-control active" data-mode="timed">
+                  Timed (60s)
+                </button>
+                <button class="btn-control" data-mode="passage">Passage</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="horizontal-divider"></div>
+
+        <!-- Passage Container -->
+        <div class="passage-container" id="passageContainer">
+          <div class="passage" id="passage"></div>
+          <div class="typing-overlay" id="typingOverlay"></div>
+        </div>
+
+        <!-- Divider -->
+        <div class="horizontal-divider"></div>
+
+        <!-- Start Button -->
+        <div class="start-section" id="startSection">
+          <button class="btn-start" id="startBtn">Start Typing Test</button>
+          <p class="start-hint">Or click the text and start typing</p>
+        </div>
+
+        <!-- Restart Button -->
+        <div class="restart-section" id="restartSection">
+          <button class="btn-restart" id="restartBtn">
+            <img
+              src="./assets/images/icon-restart.svg"
+              alt=""
+              class="restart-icon"
+            />
+            Restart Test
+          </button>
+        </div>
+
+        <!-- Hidden Input -->
+        <input
+          type="text"
+          id="hiddenInput"
+          class="hidden-input"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+        />
+
+        <!-- Results Modal -->
+        <div class="modal" id="resultsModal">
+          <div class="modal-content">
+            <div class="results-header" id="resultsHeader">
+              <div class="results-icon" id="resultsIcon"></div>
+              <h2 class="results-title" id="resultsTitle">Test Complete!</h2>
+              <p class="results-message" id="resultsMessage">
+                Solid run. Keep pushing to beat your high score.
+              </p>
+            </div>
+
+            <div class="results-stats">
+              <div class="result-stat">
+                <span class="result-label">WPM:</span>
+                <span class="result-value" id="resultWpm">0</span>
+              </div>
+              <div class="result-stat">
+                <span class="result-label">Accuracy:</span>
+                <span class="result-value" id="resultAccuracy">100%</span>
+              </div>
+              <div class="result-stat">
+                <span class="result-label">Characters:</span>
+                <span class="result-value" id="resultCharacters">0/0</span>
+              </div>
+            </div>
+
+            <button class="btn-again" id="goAgainBtn">Go Again</button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="attribution">
+        Challenge by
+        <a href="https://www.frontendmentor.io?ref=challenge" target="_blank"
+          >Frontend Mentor</a
+        >. Coded by
+        <a href="https://www.github.com/vatsal-404" target="_blank"
+          >Vatsal Sharma</a
+        >.
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
